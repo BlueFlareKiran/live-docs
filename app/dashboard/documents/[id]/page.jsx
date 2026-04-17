@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import { useParams } from 'next/navigation'
+import Editor from '@/app/components/Editor'
 
 const Page = () => {
   const { id } = useParams()
@@ -27,7 +28,14 @@ const Page = () => {
 
   return (
     <div className="p-4">
-      <h1 className="text-xl font-bold">{doc?.title}</h1>
+      <h1 className="text-xl font-bold px-10">{doc?.title}</h1>
+      <div className="flex-1 overflow-y-auto p-6">
+        <div className="max-w-4xl mx-auto bg-white rounded-xl shadow-sm min-h-125">
+          <div className="px-8 py-6">
+            <Editor />
+          </div>
+        </div>
+      </div>
     </div>
   )
 }
