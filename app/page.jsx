@@ -1,10 +1,12 @@
-import Image from "next/image";
+import { redirect } from 'next/navigation'
+import { auth } from '@clerk/nextjs/server'
 
-export default function Home() {
-  return (
-    <div className="text-blue-600 text-center ">
-      Hello Live blocks
-      This is home page
-    </div>
-  );
+export default async function Home() {
+  const { userId } = await auth()
+
+  if (userId) {
+    redirect('/dashboard')
+  } else {
+    redirect('/sign-in')
+  }
 }
